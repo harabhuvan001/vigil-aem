@@ -1,0 +1,10 @@
+# Cross-family development smoke, frozen 30 Dec 2026
+12 actual calls/model: 6 new constructed development families (inventory/schema, stable/conflicting/unseen, both budgets), B0 and B3 paired. A separate source-only bank is built before target exposure. No final holdout. The matching source selection stays exactly constant across models; each model uses deterministic CPU FP32 greedy seed42, 2048 input / 16 generation-token cap, same common system instruction, same user operation-menu prompt. Common system text is needed because Granite's default chat template injects today's date and SmolLM's default injects model-specific persona; rendered prompts and tool outputs are retained. Cross-family smoke is descriptive, not an efficacy test or direct comparison with earlier Qwen-only prompts. Re-run Qwen with this exact common system rather than treating old prompt as equivalent.
+
+Models verified via public official HF metadata 30 Dec 2026; all are public, ungated, Apache-2.0 and model cards/metadata show Transformers/safetensors; actual machine compatibility not yet established for non-Qwen:
+- Qwen/Qwen3-1.7B: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+- HuggingFaceTB/SmolLM2-360M-Instruct: a10cc1512eabd3dde888204e902eca88bddb4951, https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-360M-Instruct
+- HuggingFaceTB/SmolLM2-1.7B-Instruct: 31b70e2e869a7173562077fd711b654946d38674, https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-1.7B-Instruct
+- ibm-granite/granite-3.1-2b-instruct: bbc2aed595bd38bd770263dc3ab831db9794441d, https://huggingface.co/api/models/ibm-granite/granite-3.1-2b-instruct
+
+Begin SmolLM2 360M then Granite 2B or 1.7B Smol as justified by competence and availability; record failures and no silent fallbacks. At least 10/12 valid combined and 5/6 per arm to pass integration; lack of response/quality cannot justify scale. No model executions or new computation charges yet. Three tests passed after correcting enum use (Arm(arm) rather than nonexistent Arm.B3); all simulated-control runs engineering only.
