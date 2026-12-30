@@ -1,6 +1,14 @@
 # VIGIL-AEM
 
-**Status: deterministic prototype; no generative LLM experiment.**
+**Status on the publication research branch: preserved deterministic prototype plus frozen, development-only generative-model diagnostics; not a validated full adaptive memory method.**
+
+The historical prototype below is unchanged. The [development research protocols](research_protocols/README.md)
+contain the frozen source, runner interfaces and independent replay scripts for actual local-weight
+inference on authorized Google Colab. The independent verification and analysis extensions are listed
+in [the source-verifier index](research_protocols/SOURCE_VERIFIER_README.md).
+Experimental outputs and the working manuscript are retained privately; the source archives do not
+establish generalisation, deployment safety, final held-out efficacy or publication readiness.
+The original experiment branches remain preserved. No paid inference service is required.
 
 > Can an autonomous LLM agent predict when reusing a previously learned procedural skill will
 > improve or harm performance under distribution shift?
